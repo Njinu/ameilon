@@ -31,6 +31,10 @@ import {
   Briefcase
 } from 'lucide-react';
 
+// API Configuration
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+axios.defaults.baseURL = API_BASE_URL;
+
 function App() {
   const [activeView, setActiveView] = useState('Overview');
   const [stats, setStats] = useState({ total_crawls: 0, total_chunks: 0, total_discovered_urls: 0, active_jobs: 0, completed_jobs: 0 });
